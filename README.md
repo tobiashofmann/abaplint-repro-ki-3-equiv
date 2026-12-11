@@ -30,11 +30,13 @@ npm test        # exits 1 while the bug is present
 | precedence | `IF lv_a = 1 AND lv_b = 1 EQUIV lv_c = 1 OR lv_d = 1.` with a=1, b=0, c=0, d=1 | `false` | same |
 | with `NOT` | `xsdbool( NOT lv_a = 1 EQUIV lv_b = 1 )` with a=0, b=1 | `X` | same |
 
-Semantics, from the [ABAP keyword documentation, `EQUIV`](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm?file=abapequiv.htm):
+Semantics as described in the ABAP keyword documentation for Boolean operators
+([`EQUIV`](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm?file=abapequiv.htm); please
+double-check against your release, the page could not be retrieved while writing this):
 `log_exp1 EQUIV log_exp2` is true when both operands have the same truth value. `EQUIV` binds weaker than `AND`
 and `OR` (precedence `NOT` > `AND` > `OR` > `EQUIV`), so `a AND b EQUIV c OR d` is `( a AND b ) EQUIV ( c OR d )`.
-The documentation also says that only two operands may be joined by `EQUIV` per parenthesis level; abaplint
-accepts chains such as `a EQUIV b EQUIV c`, which the fix below evaluates left to right.
+As far as I know, only two operands may be joined by `EQUIV` per parenthesis level; abaplint accepts chains such
+as `a EQUIV b EQUIV c`, which the fix below evaluates left to right.
 
 ## Root cause
 
