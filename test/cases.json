@@ -1,0 +1,8 @@
+{
+  "className": "ZCL_KI3_REPRO",
+  "cases": [
+    { "method": "TRUTH_TABLE", "description": "a = 1 EQUIV b = 1 for all four combinations", "expected": "00:X 01: 10: 11:X" },
+    { "method": "PRECEDENCE", "description": "a AND b EQUIV c OR d is (a AND b) EQUIV (c OR d)", "expected": "false" },
+    { "method": "WITH_NOT", "description": "NOT a = 1 EQUIV b = 1 inside xsdbool( )", "expected": "X" }
+  ]
+}

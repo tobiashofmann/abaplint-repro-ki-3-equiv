@@ -1,0 +1,14 @@
+{
+  "name": "abaplint-repro-ki-3-equiv",
+  "private": true,
+  "type": "module",
+  "description": "Reproduction: EQUIV in logical expressions is dropped by @abaplint/transpiler",
+  "scripts": {
+    "test": "abap_transpile > /dev/null && node test/repro.mjs",
+    "verify-fix": "git apply patches/*.patch && npm test; status=$?; git apply -R patches/*.patch; exit $status"
+  },
+  "devDependencies": {
+    "@abaplint/runtime": "2.15.1",
+    "@abaplint/transpiler-cli": "2.15.1"
+  }
+}
