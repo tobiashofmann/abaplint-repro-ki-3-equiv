@@ -1,7 +1,8 @@
 # `EQUIV` in logical expressions is dropped by the transpiler
 
-**Component:** `@abaplint/transpiler` (bundled in `@abaplint/transpiler-cli`) · **Versions:** 2.15.1, source commit
-[`99b53378`](https://github.com/abaplint/transpiler/commit/99b53378); the code is unchanged on `main` at `389e238e`.
+**Component:** `@abaplint/transpiler` (bundled in `@abaplint/transpiler-cli`) · **Versions:** 2.15.1 and 2.15.2,
+source commit [`99b53378`](https://github.com/abaplint/transpiler/commit/99b53378); the code is unchanged on `main` at
+[`bb1f2b90`](https://github.com/abaplint/transpiler/commit/bb1f2b90).
 
 ## Summary
 
@@ -61,8 +62,8 @@ binds tighter than `&&` and `||` in JavaScript, while `EQUIV` binds weaker than 
 ## Fix
 
 [`fix/0001-fix-transpiler-support-EQUIV-in-logical-expressions.patch`](fix/) (`git am` on `abaplint/transpiler`
-at `99b53378`) splits the children of `Cond` at each `EQUIV` token, transpiles each part as before, and joins the
-parenthesised parts with `===`:
+at `99b53378`; also applies cleanly to `bb1f2b90`) splits the children of `Cond` at each `EQUIV` token, transpiles
+each part as before, and joins the parenthesised parts with `===`:
 
 ```ts
 const operands: Chunk[] = [new Chunk()];
